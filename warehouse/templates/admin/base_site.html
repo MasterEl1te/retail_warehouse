@@ -1,0 +1,46 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    #recent-actions-module,
+    #content-related {
+        display: none !important;
+    }
+
+    /* ограничиваем ширину контента и центрируем */
+    #content,
+    #content-main {
+        width: 100% !important;
+        max-width: 1000px !important;
+        margin: 0 auto !important;
+        float: none !important;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    /* таблицы — на всю ширину этого контейнера, но без разлёта */
+    #content-main .module table {
+        width: 100% !important;
+    }
+
+    /* названия моделей — слева, add/change — ближе к правому краю, но не в упор */
+    #content-main .module th[scope="row"] {
+        width: 60%;
+    }
+
+    #content-main .module td {
+        width: 20%;
+        white-space: nowrap;
+    }
+
+    /* чуть воздуха между блоками */
+    #content-main .module {
+        margin-bottom: 20px;
+    }
+
+    /* убрать лишние отступы у заголовков-капсул */
+    #content-main .module caption {
+        padding: 8px 12px;
+    }
+</style>
+{% endblock %}

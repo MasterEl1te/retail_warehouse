@@ -1,0 +1,43 @@
+{% extends 'warehouse/base.html' %}
+{% block title %}Документы{% endblock %}
+{% block content %}
+<h1>Документы</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Тип</th>
+        <th>Номер</th>
+        <th>Дата</th>
+        <th>Склад</th>
+        <th>Контрагент</th>
+        <th>Действие</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for doc in docs %}
+        <tr>
+            <td>{{ doc.get_doc_type_display }}</td>
+            <td>{{ doc.number }}</td>
+            <td>{{ doc.date }}</td>
+            <td>{{ doc.warehouse }}</td>
+            <td>{{ doc.counterparty }}</td>
+            <td>
+                <form method="post" action="{% url 'warehouse:document_post' doc.pk %}">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-success">Провести</button>
+                </form>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6">Документов пока нет.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
